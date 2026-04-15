@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-zoho-bg: #080b14;
+  --color-zoho-card: #161a25;
+  --color-zoho-border: #2a3143;
+  --color-zoho-primary: #a855f7;
+  --color-zoho-secondary: #3b82f6;
+  --color-zoho-accent: #ec4899;
+  --color-zoho-text: #f8fafc;
+  --color-zoho-muted: #94a3b8;
+
+  --background-image-space-gradient: radial-gradient(circle at 15% 0%, #1c153d 0%, #080b14 50%, #05070a 100%);
+  --background-image-card-gradient: linear-gradient(180deg, rgba(22, 26, 37, 0.9) 0%, rgba(18, 22, 31, 0.95) 100%);
+}
+
+body {
+  background-color: var(--color-zoho-bg);
+  background-image: var(--background-image-space-gradient);
+  color: var(--color-zoho-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-zoho-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-zoho-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-zoho-secondary);
+}
