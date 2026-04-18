@@ -22,3 +22,5 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
 });
+const { sendDashboardEmail } = require('./controllers/emailController');
+app.post('/api/email', sendDashboardEmail);

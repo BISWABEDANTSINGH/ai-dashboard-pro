@@ -8,8 +8,19 @@ export const useDataStore = create((set, get) => ({
     aiInsight: null,
     chatHistory: [],
     
+    // New states for dashboard view
+    currentView: 'upload', // 'upload' | 'dashboard'
+    isEmailing: false,
+    emailSuccess: false,
+    
     setUploading: (status) => set({ isUploading: status }),
-    setData: (data, name) => set({ csvData: data, activeData: data, fileName: name, isUploading: false }),
+    setData: (data, name) => set({ 
+        csvData: data, 
+        activeData: data, 
+        fileName: name, 
+        isUploading: false,
+        currentView: 'dashboard' // Switch view immediately on load
+    }),
     addChatMessage: (msg) => set((state) => ({ chatHistory: [...state.chatHistory, msg] })),
     
     applyAiResponse: (aiResponse) => {
@@ -34,5 +45,17 @@ export const useDataStore = create((set, get) => ({
         set({ activeData: newData, aiInsight: insight });
     },
     
-    resetData: () => set({ csvData: null, activeData: null, fileName: '', isUploading: false, aiInsight: null, chatHistory: [] })
+    setEmailing: (status) => set({ isEmailing: status }),
+    setEmailSuccess: (status) => set({ emailSuccess: status }),
+    
+    resetData: () => set({ 
+        csvData: null, 
+        activeData: null, 
+        fileName: '', 
+        isUploading: false, 
+        aiInsight: null, 
+        chatHistory: [],
+        currentView: 'upload',
+        emailSuccess: false
+    })
 }));
